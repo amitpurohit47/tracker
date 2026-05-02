@@ -1,5 +1,6 @@
 package com.finance.tracker.model;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,7 +17,8 @@ public class Holding implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    private String securityName;
+    @JsonAlias("asset_name")
+    private String assetName;
     private BigDecimal weighting;
     private String ticker;
     private String sector;
